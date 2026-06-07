@@ -1,0 +1,28 @@
+_BASE_: "../base.yml"
+model:
+  name: comodgan
+  combine_ab: True
+  G:
+    netG: 'comodgan'
+    img_channels_in: 2
+    c_dim: 2
+  D:
+    netD: 'comodgan'
+    img_channels: 3
+    c_dim: 2
+loaders:
+  batch_size: 32
+  slice_num: 1
+  thickness: [1,]
+optimizer:
+  lr_G: 0.0025
+  lr_D: 0.002
+scheduler:
+  n_epochs: 50
+  n_epochs_decay: 50
+  lr_decay_iters: 50
+  ema:
+    enabled: True
+    ema_kimgs: 10
+    ramp: None
+name: 'fastMRI_comodgan_translation_emptymissing'

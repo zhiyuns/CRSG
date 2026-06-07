@@ -1,0 +1,33 @@
+_BASE_: "../inhouse/base.yml"
+
+loaders:
+  dataset_mode: cmsr
+  raw_internal_path_in: [t1c, t1n, t2f, t2w]
+  raw_internal_path_out: [t1c, t1n, t2f, t2w]
+  rand_output: True
+  cat_inputs: True
+  slice_num: 1
+  mirror_padding: [0,8,8]
+  train:
+    file_paths: ['../../data/public_data/BraSyn/data_list_h5/train',]
+    slice_builder:
+      patch_shape: [1, 240, 240]
+    transformer:
+      raw:
+        CropToFixed:
+          enabled: True
+          size: [256, 256]
+          centered: True
+          mode: 'constant'
+  test:
+    ori_file_path: ../../data/public_data/BraSyn/ValidationData
+    # file_paths: ['../../data/public_data/BraSyn/1775_h5',]
+    # file_paths: ['../../data/public_data/BraSyn/data_list_h5/val',]
+    file_paths: ['../../data/public_data/BraSyn/pseudo_val_set_h5',]
+
+trainer:
+  print_freq: 1000
+  display_freq: 4000
+  save_latest_freq: 50000
+  save_epoch_freq: 25
+  save_by_iter: False

@@ -1,0 +1,44 @@
+_BASE_: "../base.yml"
+model:
+  name: comodgan3d
+  combine_ab: True
+  G:
+    netG: 'comodgan3d'
+    img_channels_in: 4
+    # z_dim: 128
+    c_dim: 4
+    pre_trained_resnet: './checkpoints/brasyn_comodgan_translation/latest_net_G.pth'
+    synthesis_kwargs:
+      adaptor_resolutions: [32, 64, 128]
+      adaptor_name: 'sepiis'
+      return_attn_map: [1, 1, 1]
+  D:
+    netD: 'comodgan'
+    img_channels: 20
+    c_dim: 4
+    self_attn_resolutions: None
+    epilogue_kwargs:
+      mbstd_group_size: 4
+loaders:
+  batch_size: 4
+  sr_guided: True
+  slice_num: 4
+  slice_num_out: 4
+  thickness: [1,]
+optimizer:
+  freeze_others: True
+  lr_G: 0.0001
+  lr_D: 0.00125
+scheduler:
+  n_epochs: 50
+  n_epochs_decay: 50
+  lr_decay_iters: 50
+  ema:
+    enabled: True
+    ema_kimgs: 10
+    ramp: None
+loss:
+  lambda_sam: 100.0
+  lambda_L1: 80.0
+  lambda_uncertainty: 10.0
+name: 'brasyn_comodgan_translation_3D_adaptation'

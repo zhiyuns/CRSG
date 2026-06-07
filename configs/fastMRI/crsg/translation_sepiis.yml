@@ -1,0 +1,44 @@
+_BASE_: "../base.yml"
+model:
+  name: comodgan3d
+  combine_ab: True
+  G:
+    netG: 'comodgan3d'
+    img_channels_in: 1
+    # z_dim: 128
+    c_dim: 1
+    pre_trained_resnet: './checkpoints/fastMRI_comodgan_translation_emptymissing_onetask/best_net_G.pth'
+    synthesis_kwargs:
+      adaptor_resolutions: [32, 64, 128]
+      adaptor_name: 'sepiis'
+    # mapping_kwargs:
+    #   num_layers: 4
+  D:
+    netD: 'comodgan'
+    img_channels: 8
+    c_dim: 1
+    self_attn_resolutions: None
+    epilogue_kwargs:
+      mbstd_group_size: 4
+loaders:
+  batch_size: 4
+  slice_num: 4
+  slice_num_out: 4
+  thickness: [1,]
+  raw_internal_path_in: [PD, ]
+  test_output_modality: 'PD_FS'
+  raw_internal_path_out: [PD_FS,]
+  rand_output: False
+  cat_inputs: False
+optimizer:
+  lr_G: 0.00125
+  lr_D: 0.00125
+scheduler:
+  n_epochs: 50
+  n_epochs_decay: 50
+  lr_decay_iters: 50
+  ema:
+    enabled: True
+    ema_kimgs: 10
+    ramp: None
+name: 'fastmri_comodgan_translation_Sep-IIS'

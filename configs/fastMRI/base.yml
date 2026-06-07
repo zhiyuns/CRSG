@@ -1,0 +1,44 @@
+_BASE_: "../inhouse/base.yml"
+
+loaders:
+  dataset_mode: cmsr
+  raw_internal_path_in: [PD, PD_FS]
+  test_output_modality: 'PD_FS'
+  raw_internal_path_out: [PD, PD_FS]
+  rand_output: True
+  cat_inputs: True
+  slice_num: 1
+  train:
+    file_paths: ['../../data/public_data/fastMRI/knee_mri_clinical_seq_converted_selected_more_split_corrected_resampled_h5/train',]
+    slice_builder:
+      patch_shape: [1, 256, 256]
+      stride_shape: [1, 32, 32]
+    transformer:
+      raw:
+        CropToFixed:
+          enabled: True
+          size: [256, 256]
+          centered: True
+          mode: 'constant'
+  test:
+    ori_file_path: ../../data/public_data/fastMRI/knee_mri_clinical_seq_converted_selected_more_split_corrected_resampled
+    # file_paths: ['../../data/public_data/BraSyn/1775_h5',]
+    # file_paths: ['../../data/public_data/BraSyn/data_list_h5/val',]
+    file_paths: ['../../data/public_data/fastMRI/knee_mri_clinical_seq_converted_selected_more_split_corrected_resampled_h5/val',]
+    slice_builder:
+      patch_shape: [1, 256, 256]
+      stride_shape: [1, 32, 32]
+    transformer:
+      raw:
+        CropToFixed:
+          enabled: True
+          size: [256, 256]
+          centered: True
+          mode: 'constant'
+
+trainer:
+  print_freq: 1000
+  display_freq: 4000
+  save_latest_freq: 50000
+  save_epoch_freq: 25
+  save_by_iter: False

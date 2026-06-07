@@ -1,0 +1,18 @@
+_BASE_: "./translation_sepiis.yml"
+model:
+  G:
+    pre_trained_trans: ./checkpoints/swinv2_base_patch4_window8_256.pth
+    synthesis_kwargs:
+      adaptor_resolutions: [32, 64, 128]
+      adaptor_name: 'sepiis'
+      return_attn_map: [1, 1, 1]
+optimizer:
+  freeze_others: True
+  lr_G: 0.0001
+  lr_D: 0.00125
+loaders:
+  batch_size: 4
+  sr_guided: True
+loss:
+  lambda_uncertainty: 10.0
+name: 'fastmri_comodgan_translation_Sep-IIS_freeze_multires_uncertainty'
