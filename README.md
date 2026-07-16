@@ -35,6 +35,16 @@ The datasets for training should be reformatted as the h5py file. Please refer t
 Then, you need to split the dataset into training/validation/testing by putting them in the corresponding subdirs.
 
 ## Getting started
+Prepare the [SAM repo](https://github.com/facebookresearch/segment-anything) and the ViT-B checkpoint:
+```.bash
+cd ..
+git clone https://github.com/facebookresearch/segment-anything.git
+cd segment-anything
+mkdir checkpoints
+cd checkpoints
+wget https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth
+```
+
 For GAN-based modality imputation, we first train the 2D-based generation model with
 ```.bash
 python train.py --config-file ./configs/brasyn/crsg/translation.yml --model comodgan
@@ -48,6 +58,7 @@ Once finishing training, you may get the results and the evaluation metrics by r
 ```.bash
 python evaluate.py --config-file same/with/training.yml epoch latest
 ```
+Our checkpoint is also available at [checkpoints](https://huggingface.co/Astrostellar/CRSG), feel free to place it into correct directory and evaluate the results
 
 ## Citation
 
